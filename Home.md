@@ -1,4 +1,7 @@
 ### 内部向け
+[emaki の HuBoard](https://huboard.com/born-in-makuhari/emaki)
+
+    カンバン
 
 [How to dev](https://github.com/born-in-makuhari/emaki/wiki/How-to-dev)
 

@@ -65,9 +65,16 @@ Backlogにやりたいイシューが見えてきたら、
 
 ```
 git checkout -b say-hello
-git push --set-upstream origin say-hello # リモートにsay-helloブランチを作成、手元のsay-helloと結びつける
 ```
 
+リモートにも同名ブランチを作成し、  
+今作成したブランチと結びつけます。
+
+```
+git push --set-upstream origin say-hello
+```
+
+準備OKです。  
 こまめにpushしておけば、  
 いつパソコンがぶっ飛んでも安心です。  
 

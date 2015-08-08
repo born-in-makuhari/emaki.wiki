@@ -23,7 +23,6 @@ http://semver.org/lang/ja/
 たとえばv9.9に着手するときは、イシュー「Stand up v9.9」にてとりあえずやることきめましょう。  
 [v0.1のときのイシュー](https://github.com/born-in-makuhari/emaki/issues/2)
 
----
 ### リリース手順
 
 1. Tag the version to master
@@ -39,8 +38,6 @@ http://semver.org/lang/ja/
     - バージョンのMileStoneでフィルタして、アーカイブします。
     - 次のバージョンのMileStoneがついたイシューをReadyに持ってきます。
 
----
-
 ### "後方互換性"について
 
 emakiはdockerイメージで提供するのが主なので、  
@@ -55,9 +52,8 @@ emakiはdockerイメージで提供するのが主なので、
     - いままでアクセスできたURLが Not Found に変わった。
     - いままでのDBが使えなくなった。
 
----
 
-参考リンク
+### 参考リンク
 
 GitHubリリース機能  
 https://github.com/blog/1547-release-your-software

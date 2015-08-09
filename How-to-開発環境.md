@@ -36,6 +36,22 @@ git clone https://github.com/born-in-makuhari/emaki.git
 cd emaki
 ```
 
+gem「rmagick」を使用するため、  
+imagemagickを導入します。
+
+```
+# Debian, Ubuntu
+sudo aptitude install imagemagick libimagemagick libmagickcore libmagickcore-dev libmagickwand-dev
+
+# RHEL, CentOS, Fedora
+sudo yum -y install ImageMagick
+sudo yum -y install ImageMagick-devel
+
+# OSX
+brew install imagemagick
+brew install pkg-config
+```
+
 必要なgemをインストールします。
 ```
 bundle install
@@ -63,15 +79,21 @@ ruby emaki.rb
 - emaki.rb
     - サーバ起動です。
     - まだこのファイルしかありません。
+- views
+    - slimで書いたビューが入ってます。
+    - gem「slim」を使えば、HTMLをslimに変換することもできます。（知らなかった）
+- slides
+    - スライドを保管するためのディレクトリです。
+    - /newにて送信すると作成されます。
+    - slides/username/slidename/1.png...という感じで
+    - スライドの各ページが保存されます。
+    - git管理下ではないです。
 - specs
     - rspecで書いたテストが入ってます。
 - .rspec
     - rspecが使ってます。
     - ここに設定書くと暗黙的に適用してくれます。
     - documantation形式の出力が好きなのでgit管理下にいれてます。
-- views
-    - slimで書いたビューが入ってます。
-    - gem「slim」を使えば、HTMLをslimに変換することもできます。（知らなかった）
 - Gemfile
     - 必要なgemが増えたらここに書きます。
     - bundlerが使います。

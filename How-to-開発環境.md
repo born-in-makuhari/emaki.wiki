@@ -37,19 +37,22 @@ cd emaki
 ```
 
 gem「rmagick」を使用するため、  
-imagemagickを導入します。
+imagemagickとghostscriptを導入します。
 
 ```
 # Debian, Ubuntu
 sudo aptitude install imagemagick libimagemagick libmagickcore libmagickcore-dev libmagickwand-dev
+sudo apt-get install ghostscript
 
 # RHEL, CentOS, Fedora
 sudo yum -y install ImageMagick
 sudo yum -y install ImageMagick-devel
+sudo yum -y install ghostscript
 
 # OSX
 brew install imagemagick
 brew install pkg-config
+brew install gs
 ```
 
 必要なgemをインストールします。

@@ -92,27 +92,47 @@ ruby emaki.rb
 いろいろファイルがあって不安になると思いますので  
 以下解説です。  
 
+### Our logics(git target)
+
+- README.md
+    - おなじみREADME、ただのテキストです
+    - https://github.com/born-in-makuhari/emaki ←ここに表示されてるやつです
 - emaki.rb
     - サーバ起動です。
-    - まだこのファイルしかありません。
+- lib
+    - 各種ロジック。
+    - emaki.rbが読み込みます
 - views
     - slimで書いたビューが入ってます。
-    - gem「slim」を使えば、HTMLをslimに変換することもできます。（知らなかった）
-- slides
-    - スライドを保管するためのディレクトリです。
-    - /newにて送信すると作成されます。
-    - slides/username/slidename/1.png...という感じで
-    - スライドの各ページが保存されます。
-    - git管理下ではないです。
-- specs
+- spec
     - rspecで書いたテストが入ってます。
+- sass
+    - SCSSのスタイルシートが入ってます
+- public
+    - 静的に提供するファイル。
+    - sinatraはデフォルトで　'/*' -> '/public/*' です
+
+
+### Configures
+
+- Gemfile
+    - 必要なgemが増えたらここに書きます。
+    - bundlerが使います。
 - .rspec
     - rspecが使ってます。
     - ここに設定書くと暗黙的に適用してくれます。
     - documantation形式の出力が好きなのでgit管理下にいれてます。
-- Gemfile
-    - 必要なgemが増えたらここに書きます。
-    - bundlerが使います。
+- config.rb
+    - compassが使います。
+    - 例：「scssをcssにコンパイルする時、bootstrap-sassを使って、ここに出力してね」
+- .gitignore
+    - gitが使ってます
+    - ここに記載したファイル・ディレクトリは、git管理外になります
+    - 無視したいファイルが発覚したらここに書きます。
+    - .gitignore自体はgit管理対象です。
+
+### Auto generated or Implicit
+
 - Gemfile.lock
     - bundle install で生成されます。
     - Gemfileを元に依存関係を記載したファイルです。
@@ -122,17 +142,19 @@ ruby emaki.rb
     - bundlerで何かすると、前回を記憶して同じようにやってくれます。
     - 例：パスを指定してインストール、使うときにbundle exec
     - .gitignoreにいれてるので、気にしなくてＯＫです
+- logs
+    - ログです
+- .sass-cache
+    - compass compile が使った後です。
 - .git
     - gitが使ってます。
     - remoteの設定とか、オブジェクトファイルが入ってます
     - いじらないほうがいいです
-- .gitignore
-    - gitが使ってます
-    - ここに記載したファイル・ディレクトリは、git管理外になります
-    - 無視したいファイルが発覚したらここに書きます。
-    - .gitignore自体はgit管理対象です。
-- README.md
-    - おなじみREADME、ただのテキストです
-    - https://github.com/born-in-makuhari/emaki ←ここに表示されてるやつです
-
-----
+- slides
+    - スライドを保管するためのディレクトリです。
+    - slides/username/slidename/1.png...という感じで
+    - スライドの各ページが保存されます。
+- tmp
+    - スライドを変換する前に一時保存してます
+    - ↓コレ使えばよかったのでは？
+    - https://rubygems.org/gems/tmp/versions/3.1.0 

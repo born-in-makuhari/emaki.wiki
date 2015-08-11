@@ -38,9 +38,9 @@ cd emaki
 ```
 
 gem「rmagick」を使用するため、  
-imagemagickとghostscriptを導入します。
-ghostscriptをいれないと、エラーを吐かないままPNGへの変換に失敗します。（1敗）
-(ghostscriptがないとPDF扱えない、が正しい？未検証)
+imagemagickとghostscriptを導入します。  
+ghostscriptをいれないと、エラーを吐かないままPNGへの変換に失敗します。（1敗）  
+(ghostscriptがないとPDF扱えない、が正しい？未検証)  
 
 ```
 # Debian, Ubuntu
@@ -63,6 +63,14 @@ brew install ghostscript # ※
 必要なgemをインストールします。
 ```
 bundle install
+```
+
+bootstrapのファイルはgit管理外です。  
+compassを使って落とします
+
+```
+compass create . -r bootstrap-sass --using bootstrap
+compass compile
 ```
 
 テストながします。

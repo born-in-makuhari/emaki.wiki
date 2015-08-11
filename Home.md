@@ -1,6 +1,6 @@
 ### emakiについて
 
-コンセプト（準備中）
+[コンセプト](https://github.com/born-in-makuhari/emaki/wiki/Concept)
 
 ### 内部向け
 | ページ | 概要 |

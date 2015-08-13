@@ -36,25 +36,77 @@ slides/
 データベースにはredisを使用しています。  
 キーは「：」区切りで表現します。
 以下は、「開発環境」のID「9」のユーザーのユーザー名を取得するキーです。
+
 ```bash
 emaki:development:users:9:name
 ```
+各データの詳細なキーを知るには、以下のデータ構造をご覧ください。
 
 ## データ構造
 
-#### users:
+ハイフンには整数値0が入ります。  
+これは、EXISTS クエリによって存在確認を行うためです。  
+
+#### globals:
+
+IDが必要なとき、払い出しを行います。  
+INCR の返り値を使用します。  
+
 ```bash
-    users:                 -
-        [userid]:          -
-            name:          String
-            slides:        List
+    globals:               -
+        userIndex:         Integer
+        slideIndex:        Integer
 ```
 
-#### slides:
+#### users:
+
+users:で始まるキーには、以下のデータを保存します。  
+
+- ユーザー情報
+- スライド情報(画像以外)
+
+ユーザースラグ「whereisshe」から  
+ユーザーが存在するかを探す場合は、以下のようにします。  
+
+```
+KEYS emaki:production:users:*:whereisshe
+    => "emaki:production:users:123:whereisshe"
+```
+
+このユーザーが投稿したスライドをすべて知りたいですか？  
+KEYSを使いましょう。  
+
+```
+KEYS emaki:production:users:123:whereisshe:slides:*:*
+     => [
+            "emaki:production:users:123:whereisshe:356:good-slide",
+            "emaki:production:users:123:whereisshe:702:better-slide",
+            "emaki:production:users:123:whereisshe:921:best-slide"
+        ]
+```
+
+投稿は３つでした。
+スライド表示名を取得するには、以下のようにします。
+
+```
+GET emaki:production:users:123:whereisshe:356:good-slide
+     => "いけてるスライド"
+```
+
 ```bash
-    slides:              -
-        [slideid]:       Integer
-            title:       String
-            description: String
-            pageNumber:  Number
+    users:                     -
+        [userid]:              -
+            [slag]:            -
+                name:          String
+                slides:        -  (以下に続きます)
+```
+
+
+```bash
+    users:[userid]:[slag]:slides: -
+        [slideid]:                -
+            [slag]:                 String
+                title:            String
+                description:      String
+                pageNumber:       Number
 ```

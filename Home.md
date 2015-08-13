@@ -3,6 +3,10 @@
 [コンセプト](https://github.com/born-in-makuhari/emaki/wiki/Concept)
 
 ### 内部向け
+
+まだmasterにマージされていない機能や、  
+検討中の事項には(draft)とつけています。
+
 | ページ | 概要 |
 |:------|:-----|
 | [emaki の HuBoard](https://huboard.com/born-in-makuhari/emaki) | emakiチームのカンバン |

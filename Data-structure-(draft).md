@@ -49,13 +49,21 @@ emaki:development:users:9:name
 
 #### globals:
 
-IDが必要なとき、払い出しを行います。  
-INCR の返り値を使用します。  
+IDが必要なとき、払い出しを行います。    
+インクリメントを行い結果を返す「INCR」を使いましょう。
+つまり、各整数は**総数**を現します。  
+
+最初のユーザーにIDを払いだすときは、以下のようになるはずです。
+
+```
+INCR emaki:production:globals:userindex
+     => 1
+```
 
 ```bash
     globals:               -
-        userIndex:         Integer
-        slideIndex:        Integer
+        userindex:         Integer
+        slideindex:        Integer
 ```
 
 #### users:

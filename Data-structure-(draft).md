@@ -88,7 +88,8 @@ INCR、DECRによる誤動作を防ぐためです。
 スラグは主にURLのために設定します。  
 あなたのブラウザのURLを見てください、  
 `https://github.com/1/2/wiki/`よりも  
-`https://github.com/born-in-makuhari/emaki/wiki` のほうがすてきだと思いませんか？ :sunglasses: 
+`https://github.com/born-in-makuhari/emaki/wiki` のほうが  
+すてきだと思いませんか？ :sunglasses: 
 
 #### emaki:
 
@@ -100,7 +101,7 @@ gem「redis-namespace」はキーの先頭に自動でネームスペースを�
 #### emaki:[env]:globals:
 
 IDが必要なとき、払い出しを行います。    
-インクリメントを行い結果を返す「INCR」を使いましょう。
+インクリメントを行い結果を返す「INCR」を使いましょう。  
 つまり、各整数は**総数**を現します。  
 
 最初のユーザーにIDを払いだすときは、以下のようになるはずです。
@@ -139,7 +140,7 @@ KEYS emaki:production:users:123:whereisshe:slides:*:*
         ]
 ```
 
-投稿は３つでした。
+投稿は３つでした。  
 スライド表示名を取得するには、以下のようにします。
 
 ```

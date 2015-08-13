@@ -44,10 +44,33 @@ emaki:development:users:9:name
 
 ## データ構造
 
-ハイフンには整数値0が入ります。  
+ハイフンには "e" が入ります。(emakiの頭文字です。)  
 これは、EXISTS クエリによって存在確認を行うためです。  
+よりサイズの小さい整数としない理由は、  
+INCR、DECRによる誤動作を防ぐためです。
 
-#### globals:
+[aaa]には何らかの文字列が入ります。  
+たいていは一意に識別する**スラグ**です。
+スラグは主にURLのために設定します。  
+あなたのブラウザのURLを見てください、  
+`https://github.com/1/2/wiki/`よりも  
+`https://github.com/born-in-makuhari/emaki/wiki` のほうがすてきだと思いませんか？ :sunglasses: 
+
+#### emaki:
+
+emaki:ではじまるキーは、emaki用のデータベースです。  
+環境ごとにキーを使い分けてください。  
+ただ、手入力する機会はありません。  
+gem「redis-namespace」はキーの先頭に自動でネームスペースを付加します。
+
+```
+    emaki:             -
+       development:    -
+       test:           -
+       production:     -
+```
+
+#### emaki:[env]:globals:
 
 IDが必要なとき、払い出しを行います。    
 インクリメントを行い結果を返す「INCR」を使いましょう。
@@ -66,7 +89,7 @@ INCR emaki:production:globals:userindex
         slideindex:        Integer
 ```
 
-#### users:
+#### emaki:[env]:users:
 
 users:で始まるキーには、以下のデータを保存します。  
 
@@ -113,7 +136,7 @@ GET emaki:production:users:123:whereisshe:356:good-slide
 ```bash
     users:[userid]:[slag]:slides: -
         [slideid]:                -
-            [slag]:                 String
+            [slag]:               String
                 title:            String
                 description:      String
                 pageNumber:       Number

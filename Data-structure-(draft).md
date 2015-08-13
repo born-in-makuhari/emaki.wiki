@@ -44,6 +44,40 @@ emaki:development:users:9:name
 
 ## データ構造
 
+以下にキーの「構造」を記載します。  
+上位から下位の目的のキーまでをコロンでつなげて表現します。
+
+```
+    emaki:             -
+       development:    -
+       test:           -
+       production:     -
+```
+
+```bash
+    emaki:[env]:globals:   -
+        userindex:         Integer
+        slideindex:        Integer
+```
+
+```bash
+    emaki:[env]:users:         -
+        [userid]:              -
+            [slag]:            -
+                name:          String
+                slides:        -  (以下に続きます)
+```
+
+
+```bash
+    emaki:[env]:users:[userid]:[slag]:slides:
+        [slideid]:                -
+            [slag]:               String
+                title:            String
+                description:      String
+                pageNumber:       Number
+```
+
 ハイフンには "e" が入ります。(emakiの頭文字です。)  
 これは、EXISTS クエリによって存在確認を行うためです。  
 よりサイズの小さい整数としない理由は、  
@@ -63,13 +97,6 @@ emaki:ではじまるキーは、emaki用のデータベースです。
 ただ、手入力する機会はありません。  
 gem「redis-namespace」はキーの先頭に自動でネームスペースを付加します。
 
-```
-    emaki:             -
-       development:    -
-       test:           -
-       production:     -
-```
-
 #### emaki:[env]:globals:
 
 IDが必要なとき、払い出しを行います。    
@@ -83,11 +110,7 @@ INCR emaki:production:globals:userindex
      => 1
 ```
 
-```bash
-    globals:               -
-        userindex:         Integer
-        slideindex:        Integer
-```
+
 
 #### emaki:[env]:users:
 
@@ -120,24 +143,7 @@ KEYS emaki:production:users:123:whereisshe:slides:*:*
 スライド表示名を取得するには、以下のようにします。
 
 ```
-GET emaki:production:users:123:whereisshe:356:good-slide:title
+GET emaki:production:users:123:whereisshe:slides:356:good-slide:title
      => "いけてるスライド"
 ```
 
-```bash
-    users:                     -
-        [userid]:              -
-            [slag]:            -
-                name:          String
-                slides:        -  (以下に続きます)
-```
-
-
-```bash
-    users:[userid]:[slag]:slides: -
-        [slideid]:                -
-            [slag]:               String
-                title:            String
-                description:      String
-                pageNumber:       Number
-```

@@ -5,6 +5,7 @@
 
 - インターネット
 - Ruby (2.0.0～)
+- redis
 - emakiのリポジトリ
 
 ## 準備
@@ -59,6 +60,24 @@ brew install pkg-config
 brew install ghostscript # ※
 ```
 ※ サーバ503だったので .tar おとして make install しました。
+
+redisをインストールします
+```
+# CentOS
+sudo yum --enablerepo=epel -y install redis
+# Ubuntu
+sudo apt-get install redis-server
+# OSX
+brew install redis
+```
+
+ひとまず起動しておきます。
+```
+# CentOS
+sudo redis start
+# Ubuntu, OSX
+redis-server
+```
 
 必要なgemをインストールします。
 ```

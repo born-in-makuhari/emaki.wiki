@@ -35,11 +35,14 @@ slides/
 
 データベースにはredisを使用しています。  
 キーは「：」区切りで表現します。  
-以下は、「開発環境」のID「9」のユーザー「its-me」のユーザー名を取得するキーです。
+以下は、「開発環境」のユーザー「its-me」のユーザー名を取得するキーです。
 
 ```bash
-emaki:development:users:9:its-me:name
+emaki:development:user:its-me:name
 ```
+
+redisを効率的に使うために、  
+redis-objects と redis-namespace を使います。  
 各データの詳細なキーを知るには、以下のデータ構造をご覧ください。
 
 ## データ構造
@@ -55,41 +58,31 @@ emaki:development:users:9:its-me:name
 ```
 
 ```bash
-    emaki:[env]:globals:   -
-        userindex:         Integer
-        slideindex:        Integer
-```
-
-```bash
-    emaki:[env]:users:         -
-        [userid]:              -
+    emaki:[env]:user:          -
             [slag]:            -
-                name:          String
-                slides:        -  (以下に続きます)
+                name:          String *
+                slide:         -  (以下に続きます)
 ```
 
 
 ```bash
-    emaki:[env]:users:[userid]:[slag]:slides:
-        [slideid]:                -
-            [slag]:               String
-                title:            String
-                description:      String
-                pageNumber:       Number
+    emaki:[env]:user:[slag]:slide:
+           [slag]:               -
+               name:             String *
+               description:      String
+               pageNumber:       Number
 ```
 
-ハイフンには "e" が入ります。(emakiの頭文字です。)  
-これは、EXISTS クエリによって存在確認を行うためです。  
-よりサイズの小さい整数としない理由は、  
-INCR、DECRによる誤動作を防ぐためです。
+*は必須の項目です。  
+userやslideが存在する場合、何らかの文字列が入ります。  
+これは、EXISTS クエリによって存在確認を行うためにも使います。  
 
-[aaa]には何らかの文字列が入ります。  
-たいていは一意に識別する**スラグ**です。
-スラグは主にURLのために設定します。  
-あなたのブラウザのURLを見てください、  
-`https://github.com/1/2/wiki/`よりも  
-`https://github.com/born-in-makuhari/emaki/wiki` のほうが  
-すてきだと思いませんか？ :sunglasses: 
+[slug]には何らかの文字列が入ります。  
+英字と「-」「_」で構成される、一意に識別するための**スラグ**です。
+スラグは主にURLに使います。  
+
+例：ユーザー「its-me」のスライド「good-slide」を閲覧する  
+`http://example.com/its-me/good-slide`
 
 #### emaki:
 
@@ -98,24 +91,9 @@ emaki:ではじまるキーは、emaki用のデータベースです。
 ただ、手入力する機会はありません。  
 gem「redis-namespace」はキーの先頭に自動でネームスペースを付加します。
 
-#### emaki:[env]:globals:
+#### emaki:[env]:user:
 
-IDが必要なとき、払い出しを行います。    
-インクリメントを行い結果を返す「INCR」を使いましょう。  
-つまり、各整数は**総数**を現します。  
-
-最初のユーザーにIDを払いだすときは、以下のようになるはずです。
-
-```
-INCR emaki:production:globals:userindex
-     => 1
-```
-
-
-
-#### emaki:[env]:users:
-
-users:で始まるキーには、以下のデータを保存します。  
+user:で始まるキーには、以下のデータを保存します。  
 
 - ユーザー情報
 - スライド情報(画像以外)
@@ -124,19 +102,18 @@ users:で始まるキーには、以下のデータを保存します。
 ユーザーが存在するかを探す場合は、以下のようにします。  
 
 ```
-KEYS emaki:production:users:*:whereisshe
-    => "emaki:production:users:123:whereisshe"
+EXISTS emaki:production:user:whereisshe:name
 ```
 
 このユーザーが投稿したスライドをすべて知りたいですか？  
 KEYSを使いましょう。  
 
 ```
-KEYS emaki:production:users:123:whereisshe:slides:*:*
+KEYS emaki:production:user:whereisshe:slide:*:name
      => [
-            "emaki:production:users:123:whereisshe:356:good-slide",
-            "emaki:production:users:123:whereisshe:702:better-slide",
-            "emaki:production:users:123:whereisshe:921:best-slide"
+            "emaki:production:user:whereisshe:slide:good-slide:name",
+            "emaki:production:user:whereisshe:slide:better-slide:name",
+            "emaki:production:user:whereisshe:slide:best-slide:name"
         ]
 ```
 
@@ -144,7 +121,7 @@ KEYS emaki:production:users:123:whereisshe:slides:*:*
 スライド表示名を取得するには、以下のようにします。
 
 ```
-GET emaki:production:users:123:whereisshe:slides:356:good-slide:title
+GET emaki:production:user:whereisshe:slide:good-slide:name
      => "いけてるスライド"
 ```
 

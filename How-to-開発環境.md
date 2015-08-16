@@ -71,7 +71,7 @@ sudo apt-get install redis-server
 brew install redis
 ```
 
-ひとまず起動しておきます。
+起動しておきます。
 ```
 # CentOS
 sudo redis start

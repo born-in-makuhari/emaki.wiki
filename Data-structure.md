@@ -71,7 +71,6 @@ redis-objects と redis-namespace を使います。
                [slide-slag]      -
                    name:         String *
                    description:  String
-                   pageNumber:   Number
 ```
 
 *は必須の項目です。  

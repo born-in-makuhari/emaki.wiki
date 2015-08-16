@@ -121,7 +121,7 @@ KEYS emaki:production:slide:whereisshe:*:name
 スライド表示名を取得するには、以下のようにします。
 
 ```
-GET emaki:production:slidewhereisshe:good-slide:name
+GET emaki:production:slide:whereisshe:good-slide:name
      => "いけてるスライド"
 ```
 

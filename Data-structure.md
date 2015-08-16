@@ -58,26 +58,11 @@ redis-objects と redis-namespace を使います。
 ```
 
 ```bash
-    emaki:[env]:user:          -
-            [user-slag]:       -
-                name:          String *
-                slide:         -  (以下に続きます)
+    emaki:[env]:users:[user-slag]:       Hash
+    emaki:[env]:slides:[user-slag]:[slide-slag]      Hash
 ```
 
-
-```bash
-    emaki:[env]:slide:
-           [user-slag]:          -
-               [slide-slag]      -
-                   name:         String *
-                   description:  String
-```
-
-*は必須の項目です。  
-userやslideが存在する場合、何らかの文字列が入ります。  
-これは、EXISTS クエリによって存在確認を行うためにも使います。  
-
-[slug]には何らかの文字列が入ります。  
+[slug]にはキーとなる文字列が入ります。  
 英字と「-」「_」で構成される、一意に識別するための**スラグ**です。
 スラグは主にURLに使います。  
 
@@ -89,31 +74,27 @@ userやslideが存在する場合、何らかの文字列が入ります。
 emaki:ではじまるキーは、emaki用のデータベースです。  
 環境ごとにキーを使い分けてください。  
 ただ、手入力する機会はありません。  
-gem「redis-namespace」はキーの先頭に自動でネームスペースを付加します。
 
-#### emaki:[env]:user:
+#### emaki:[env]:users:[user_slug]
 
-user:で始まるキーには、以下のデータを保存します。  
-
-- ユーザー情報
-- スライド情報(画像以外)
+users:* には、ユーザー情報を**ハッシュ**で格納します。
 
 ユーザースラグ「whereisshe」から  
 ユーザーが存在するかを探す場合は、以下のようにします。  
 
 ```
-EXISTS emaki:production:user:whereisshe:name
+EXISTS emaki:production:user:whereisshe
 ```
 
 このユーザーが投稿したスライドをすべて知りたいですか？  
 KEYSを使いましょう。  
 
 ```
-KEYS emaki:production:slide:whereisshe:*:name
+KEYS emaki:production:slide:whereisshe:*
      => [
-            "emaki:production:slide:whereisshe:good-slide:name",
-            "emaki:production:slide:whereisshe:better-slide:name",
-            "emaki:production:slide:whereisshe:best-slide:name"
+            "emaki:production:slide:whereisshe:good-slide",
+            "emaki:production:slide:whereisshe:better-slide",
+            "emaki:production:slide:whereisshe:best-slide"
         ]
 ```
 
@@ -121,7 +102,7 @@ KEYS emaki:production:slide:whereisshe:*:name
 スライド表示名を取得するには、以下のようにします。
 
 ```
-GET emaki:production:slide:whereisshe:good-slide:name
+GETHASH emaki:production:slide:whereisshe:good-slide name
      => "いけてるスライド"
 ```
 

@@ -59,18 +59,19 @@ redis-objects と redis-namespace を使います。
 
 ```bash
     emaki:[env]:user:          -
-            [slag]:            -
+            [user-slag]:       -
                 name:          String *
                 slide:         -  (以下に続きます)
 ```
 
 
 ```bash
-    emaki:[env]:user:[slag]:slide:
-           [slag]:               -
-               name:             String *
-               description:      String
-               pageNumber:       Number
+    emaki:[env]:slide:
+           [user-slag]:          -
+               [slide-slag]      -
+                   name:         String *
+                   description:  String
+                   pageNumber:   Number
 ```
 
 *は必須の項目です。  
@@ -109,11 +110,11 @@ EXISTS emaki:production:user:whereisshe:name
 KEYSを使いましょう。  
 
 ```
-KEYS emaki:production:user:whereisshe:slide:*:name
+KEYS emaki:production:slide:whereisshe:*:name
      => [
-            "emaki:production:user:whereisshe:slide:good-slide:name",
-            "emaki:production:user:whereisshe:slide:better-slide:name",
-            "emaki:production:user:whereisshe:slide:best-slide:name"
+            "emaki:production:slide:whereisshe:good-slide:name",
+            "emaki:production:slide:whereisshe:better-slide:name",
+            "emaki:production:slide:whereisshe:best-slide:name"
         ]
 ```
 
@@ -121,7 +122,7 @@ KEYS emaki:production:user:whereisshe:slide:*:name
 スライド表示名を取得するには、以下のようにします。
 
 ```
-GET emaki:production:user:whereisshe:slide:good-slide:name
+GET emaki:production:slidewhereisshe:good-slide:name
      => "いけてるスライド"
 ```
 

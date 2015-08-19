@@ -61,6 +61,9 @@ brew install ghostscript # ※
 ```
 ※ サーバ503だったので .tar おとして make install しました。
 
+画面テストのためqt5を入れてください
+https://github.com/thoughtbot/capybara-webkit/wiki/Installing-Qt-and-compiling-capybara-webkit
+
 redisをインストールします
 ```
 # CentOS

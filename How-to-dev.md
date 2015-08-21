@@ -10,6 +10,8 @@ GitHubのGUIにくわえて、HuBoardを使います。
 GitHubと連携してカンバンできます。  
 https://huboard.com/born-in-makuhari/emaki
 
+![](https://github.com/born-in-makuhari/emaki/wiki/images/huboard.png)
+
 ---
 
 ### 2.まずはIssueをおこす

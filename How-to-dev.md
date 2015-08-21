@@ -66,14 +66,16 @@ HuBoard上の「Backlog」に表示されます。
 
 今、Readyには、このイテレーションで実現するイシューが
 **優先度順に**ならんでいます。  
-
-![](https://github.com/born-in-makuhari/emaki/wiki/images/huboard_milestones.png)
-
 このイシューのセットを実装し終わったら、イテレーション完了です。  
 もちろんイシューのセットは**変わります**。  
 増えたり減ったり、優先度が変わったりします。遠慮せず変更してください。  
 Backlogと同様、常にブラッシュアップします。
-それがカンバンを使う理由です。
+それがカンバンを使う理由です。  
+
+HuBoardにて、右上 Milestones をクリックすると  
+以下のようにイテレーションで扱うイシューが表示されます。
+
+![](https://github.com/born-in-makuhari/emaki/wiki/images/huboard_milestones.png)
 
 ---
 

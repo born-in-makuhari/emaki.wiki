@@ -95,8 +95,11 @@ redis-server
 ```
 bundle install
 ```
+rmagickでエラーが出るかもしれない
+http://www.pistolfly.com/weblog/2011/11/cant-install-rmagick-2131-cant.html
 
-bootstrapのファイルはgit管理外です。  
+
+bootstrapのファイルはgit管理外なので、  
 compassを使って落とします
 
 ```

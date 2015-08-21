@@ -10,7 +10,7 @@ GitHubのGUIにくわえて、HuBoardを使います。
 GitHubと連携してカンバンできます。  
 https://huboard.com/born-in-makuhari/emaki
 
-![](https://github.com/born-in-makuhari/emaki/wiki/images/huboard.png)
+![](https://github.com/born-in-makuhari/emaki/wiki/images/huboard_tasks.png)
 
 ---
 
@@ -76,6 +76,8 @@ HuBoard上の「Backlog」に表示されます。
 
 今、Readyには、このイテレーションで実現するイシューが
 **優先度順に**ならんでいます。  
+
+![](https://github.com/born-in-makuhari/emaki/wiki/images/huboard_milestones.png)
 
 このイシューのセットを実装し終わったら、イテレーション完了です。  
 もちろんイシューのセットは**変わります**。  

@@ -63,8 +63,11 @@ brew install ghostscript
 画面テストのためqt5を入れてください  
 https://github.com/thoughtbot/capybara-webkit/wiki/Installing-Qt-and-compiling-capybara-webkit  
 
-画面テストのためNokogiri(gem)をいれてください。
-詳しくは検索してください。
+画面テストのためNokogiri(gem)に必要なパッケージをいれてください。
+```
+# OSX
+brew install libxml2
+```
 
 redisをインストールします
 ```
@@ -111,11 +114,7 @@ ruby emaki.rb
 
 ------
 
-## 読まなくていい解説
-
-いろいろファイルがあって不安になると思いますので  
-以下解説です。  
-
+## ファイル
 ### Our logics(git target)
 
 - README.md

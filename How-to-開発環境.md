@@ -1,7 +1,7 @@
 開発環境で動かすまでのガイドです。
 必要なものが増えたらここに書きます。
 
-![](/stack.002.png)
+![](https://github.com/born-in-makuhari/emaki/wiki/images/stack.002.png)
 
 ## 必要なもの
 

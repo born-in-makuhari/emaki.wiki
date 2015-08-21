@@ -55,16 +55,16 @@ sudo yum -y install ImageMagick-devel
 sudo yum -y install ghostscript
 
 # OSX
+brew update
 brew install imagemagick
 brew install pkg-config
-brew install ghostscript # ※
+brew install ghostscript
 ```
-※ サーバ503だったので .tar おとして make install しました。
-
 画面テストのためqt5を入れてください  
 https://github.com/thoughtbot/capybara-webkit/wiki/Installing-Qt-and-compiling-capybara-webkit  
-でも30分もかかったので、  
-画面テストしないなら不要・・・  
+
+画面テストのためNokogiri(gem)をいれてください。
+詳しくは検索してください。
 
 redisをインストールします
 ```

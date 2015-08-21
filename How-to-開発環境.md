@@ -62,12 +62,16 @@ brew install ghostscript
 ```
 画面テストのためqt5を入れてください  
 https://github.com/thoughtbot/capybara-webkit/wiki/Installing-Qt-and-compiling-capybara-webkit  
+OSX なら
+```
+brew install qt5
+brew link --force qt5
+```
 
-画面テストのためNokogiri(gem)に必要なパッケージをいれてください。
-```
-# OSX
-brew install libxml2
-```
+画面テストのためNokogiri(gem)をいれてください。
+OSXは以下を参考に
+http://qiita.com/mist_dev/items/be2efa5913fa0fc861af
+
 
 redisをインストールします
 ```

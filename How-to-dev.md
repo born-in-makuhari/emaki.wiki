@@ -1,6 +1,7 @@
 
 以下は進め方のガイドラインです。  
-私が先輩方に教えてもらってやってみて、いいと思ったやり方の紹介です。  
+
+![](https://github.com/born-in-makuhari/emaki/wiki/images/huboard_process/huboard_process.001.png)
 
 ---
 

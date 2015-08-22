@@ -1,5 +1,18 @@
-ruby, rspec, redis, などのTipsをメンバー間で共有するためのページ
+git, ruby, rspec, redis, などのTipsをメンバー間で共有するためのページ
 
+# git
+
+### 便利コマンドたち
+
+@craftpaperbag よく使うコマンドはaliasに登録して使ってます。以下に私の.bashrcの一部貼ります。  
+
+```
+# for git
+alias graph='git log --graph --color --oneline --decorate'
+alias co="git checkout"
+alias b="git branch -a"
+alias cm="git commit -m" # cm "#1 メッセージ" とかで一発コミットできる
+```
 # rspec
 
 ### 実行するテストをしぼりこむ

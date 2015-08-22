@@ -2,6 +2,9 @@
 
 [コンセプト](https://github.com/born-in-makuhari/emaki/wiki/Concept)
 
+
+### 内部向け
+
 [カンバン](https://huboard.com/born-in-makuhari/emaki)
 
 [開発プロセス](https://github.com/born-in-makuhari/emaki/wiki/How-to-dev)
@@ -12,6 +15,6 @@
 
 [Tips](https://github.com/born-in-makuhari/emaki/wiki/Tips)
 
-### ミーティングの記録
+### ミーティング記録
 
-[1 意識合わせ](https://github.com/born-in-makuhari/emaki/wiki/meeting_01)
+[ミーティング(1)](https://github.com/born-in-makuhari/emaki/wiki/meeting_01)

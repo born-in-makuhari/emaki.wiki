@@ -5,7 +5,17 @@
 
 ## 必要なもの
 
-- インターネット
+手で入れるものの名前だけ
+
+- ruby
+- ruby-devel
+- bundler(gem)
+- ImageMagick, pkg-config...(などrmagickが使うもの)
+- rmagick(gem)
+- qt5
+- libxml2, libconv... (などnokogiriが使うもの)
+- nokogiri(gem)
+- redis
 
 ## 準備
 

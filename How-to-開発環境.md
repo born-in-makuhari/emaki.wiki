@@ -90,10 +90,6 @@ sudo redis start
 redis-server
 ```
 
-セッション情報が大量になるので、  
-memcachedを使います。  
-インストール＆起動方法はぐぐってください。
-
 必要なgemをインストールします。
 ```
 bundle install

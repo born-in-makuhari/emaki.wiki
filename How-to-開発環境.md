@@ -6,9 +6,6 @@
 ## 必要なもの
 
 - インターネット
-- Ruby (2.0.0～)
-- redis
-- emakiのリポジトリ
 
 ## 準備
 
@@ -85,7 +82,7 @@ sudo apt-get install redis-server
 brew install redis
 ```
 
-起動しておきます。
+別の端末でredisを起動しておきます。
 ```
 # CentOS
 sudo redis start
@@ -123,6 +120,7 @@ ruby emaki.rb
 
 ------
 
+# ここから下は２重管理なのでそろそろ消します
 ## ファイル
 ### Our logics(git target)
 

@@ -5,8 +5,9 @@
 
 ## 必要なもの
 
-手で入れるものの名前だけ
+手で入れるものの名前だけ。
 
+- git
 - ruby
 - ruby-devel
 - bundler(gem)

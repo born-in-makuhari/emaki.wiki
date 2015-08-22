@@ -64,7 +64,7 @@ HuBoard上の「Backlog」に表示されます。
 1. マイルストーンを作成（「iteration 1」など）
 1. イシューにマイルストーンを設定、Readyに移動（Huboardでやると便利）
 
-![](https://github.com/born-in-makuhari/emaki/wiki/images/huboard_iteration.png)
+![](https://github.com/born-in-makuhari/emaki/wiki/images/huboard_iteration.001.png)
 
 Readyには、このイテレーションで実現するイシューを
 **優先度順に**ならべます。  

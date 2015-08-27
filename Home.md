@@ -18,3 +18,5 @@
 ### ミーティング記録
 
 [ミーティング(1)](https://github.com/born-in-makuhari/emaki/wiki/meeting_01)
+
+[ミーティング(2)](https://github.com/born-in-makuhari/emaki/wiki/meeting_02)
